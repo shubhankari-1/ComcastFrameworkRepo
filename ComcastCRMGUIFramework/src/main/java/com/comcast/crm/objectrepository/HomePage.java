@@ -13,6 +13,10 @@ public class HomePage {
 		this.driver=driver;
 		PageFactory.initElements( driver,this);
 	}
+	
+	@FindBy(linkText ="Products")
+	private WebElement productsLink;
+	
 	@FindBy(linkText ="Organizations")
 	private WebElement orgLink;
 	
@@ -44,6 +48,12 @@ public class HomePage {
 
 
 
+	public WebElement getProductLink() {
+		return productsLink;
+	}
+
+
+
 	public WebElement getCampaignLink() {
 		return campaignLink;
 	}
@@ -54,7 +64,8 @@ public class HomePage {
 		return moreLink;
 	}
 
-
+	
+	
 
 	public void navigateToCampaignPage() {
 		Actions act=new Actions(driver);
